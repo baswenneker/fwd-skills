@@ -36,7 +36,7 @@ Sluit een beurt die een stuk werk afrondt (wijziging gemaakt, run klaar, PR geop
 1. ✅ <stap>.
 2. ✅ <stap>.
 3. **JIJ:** <stap>
-   - Waar: <Mac-terminal, `ssh workcenter` of deze sessie met `!`>
+   - Waar: <Mac-terminal, `ssh w2` of deze sessie met `!`>
    - Typ: `<exact commando, zonder placeholder>`
    - Goed als: <wat de gebruiker ziet>
 4. Ik <stap die naar buiten gaat of lastig terug te draaien is>.
