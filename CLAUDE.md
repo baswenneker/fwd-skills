@@ -24,7 +24,7 @@ README.md                                 # Public-facing index
 Skills live under `skills/<category>/`. Pick the existing category that fits; only create a new one if no existing category covers it.
 
 - **`engineering/`** — workflow tooling that touches code, git, builds, or repo state. Examples: `fwd:git-commit`, `fwd:setup`. Side effects on the repo are expected.
-- **`productivity/`** — interaction patterns and communication modes. Examples: `fwd:explainer`, `fwd:idle-summary`. These shape how Claude responds; they don't touch the codebase.
+- **`productivity/`** — interaction patterns and communication modes. Example: `fwd:explainer`. These shape how Claude responds; they don't touch the codebase.
 
 When adding a new category, add a one-line description here too.
 
@@ -56,12 +56,13 @@ removed or renamed skill.
 
 ## Hooks
 
-The plugin ships hooks in `hooks/hooks.json` at the plugin root (since 3.1.0). Claude Code
-loads that file by default; it is **not** listed in `plugin.json`. Every session with the
-plugin enabled runs these hooks, also on other people's machines, so a hook must do
-nothing but one quick check where its feature is off. Scripts stay in the skill that owns
-them and are referenced as `${CLAUDE_PLUGIN_ROOT}/skills/<category>/<skill>/scripts/<name>.sh`.
-Current hooks: `fwd:idle-summary` (Stop with `asyncRewake`, UserPromptSubmit).
+**The plugin currently ships no hooks.** A plugin ships hooks in `hooks/hooks.json` at the
+plugin root; Claude Code loads that file by default and it is **not** listed in
+`plugin.json`. Every session with the plugin enabled runs these hooks, also on other
+people's machines, so a hook must do nothing but one quick check where its feature is off.
+Scripts stay in the skill that owns them and are referenced as
+`${CLAUDE_PLUGIN_ROOT}/skills/<category>/<skill>/scripts/<name>.sh`. The only hooks so far,
+those of `fwd:idle-summary` (3.1.0 to 3.2.0), left with that skill in 4.0.0.
 
 ## Agents
 
@@ -75,7 +76,7 @@ Frontmatter: `name`, `description`, optional `tools` / `disallowedTools` (a `too
 
 ## Obsolete
 
-Retired on 2026-09-10 and moved to `obsolete/` (layout mirrors the live tree): the `fwd:mission-*` family (unattended multi-agent missions), the `fwd:steps-*` family (attended step-by-step runs), `fwd:plan`, `fwd:codex-review-plan`, `fwd:codex-review-implementation`, `fwd:skill-eval`, `fwd:explain`, `fwd:premortem`, `fwd:unsure`, the six agents listed above, and `scripts/check-agent-norms.sh`. They are not registered in `plugin.json` and Claude Code does not load them. See `obsolete/README.md` for the table and the way back (`git mv` + a `plugin.json` line). `CONTEXT.md` keeps the mission/steps vocabulary as reference for that archived code. On 2026-11-18 `fwd:changelog`, `fwd:rules-audit`, `fwd:caveman`, `fwd:jip-janneke` and `fwd:next-steps` followed: little or no use in the session logs, and the output style already ends every finished turn with the next-steps block.
+Retired on 2026-09-10 and moved to `obsolete/` (layout mirrors the live tree): the `fwd:mission-*` family (unattended multi-agent missions), the `fwd:steps-*` family (attended step-by-step runs), `fwd:plan`, `fwd:codex-review-plan`, `fwd:codex-review-implementation`, `fwd:skill-eval`, `fwd:explain`, `fwd:premortem`, `fwd:unsure`, the six agents listed above, and `scripts/check-agent-norms.sh`. They are not registered in `plugin.json` and Claude Code does not load them. See `obsolete/README.md` for the table and the way back (`git mv` + a `plugin.json` line). `CONTEXT.md` keeps the mission/steps vocabulary as reference for that archived code. On 2026-11-18 `fwd:changelog`, `fwd:rules-audit`, `fwd:caveman`, `fwd:jip-janneke` and `fwd:next-steps` followed: little or no use in the session logs, and the output style already ends every finished turn with the next-steps block. On 2026-12-10 `fwd:idle-summary` followed, with `hooks/hooks.json`: its Stop hook ran after every turn in every session, also where the feature was off.
 
 ## Moved out
 
@@ -105,7 +106,7 @@ Do not back-port edits made here into `fwd-claude-code` automatically — that r
 - **Skill names follow `<field-or-context>-<name>`** (e.g. `git-commit`, `setup-precommit`). The `<field-or-context>` segment groups related skills (e.g. `git`, `setup`); the `<name>` segment is kebab-case. The folder name matches the `name` field in frontmatter exactly — no prefix, no colon.
 - **The `fwd:` prefix comes from the plugin, not the skill name.** The plugin is named `fwd` in `.claude-plugin/plugin.json`, so Claude Code registers each skill as `/<plugin>:<skill-name>` — `/fwd:git-commit`. Do **not** put `fwd:` in a skill's `name` or folder: Claude Code rewrites the colon to a dash and you end up with `/fwd:fwd-git-commit`. Same rule for agents: `agents/foo-bar.md` → `fwd:foo-bar`.
 - Keep `SKILL.md` focused; split supporting material into sibling files. Bash helpers go in a `scripts/` subfolder; reference them from `SKILL.md` via `${CLAUDE_SKILL_DIR}/scripts/<name>.sh` (resolves to the skill's own folder, works for personal, project, and plugin scopes). **No Node tooling** — bash only.
-- All git commands route through `rtk git ...` (no conditional fallback to plain `git`). **Exception:** `skills/engineering/setup-precommit/` uses plain `git` in its scripts, its tests and the files it generates; so do the smartlint payload and its tests under `skills/engineering/setup/scripts/smartlint/`, and the `idle-summary` hook scripts and tests. Those run in other people's repos and on other machines, where rtk may be missing; a missing rtk would make a repo read as "not a git repository". None of that git output reaches Claude, so rtk would save nothing there.
+- All git commands route through `rtk git ...` (no conditional fallback to plain `git`). **Exception:** `skills/engineering/setup-precommit/` uses plain `git` in its scripts, its tests and the files it generates; so do the smartlint payload and its tests under `skills/engineering/setup/scripts/smartlint/` and the archived `idle-summary` hook scripts and tests under `obsolete/`. Those run in other people's repos and on other machines, where rtk may be missing; a missing rtk would make a repo read as "not a git repository". None of that git output reaches Claude, so rtk would save nothing there.
 - **Cross-skill script references:** a skill may invoke a sibling skill's scripts via `${CLAUDE_SKILL_DIR}/../<sibling-skill>/scripts/<name>.sh`. Two live uses: `setup-precommit/tests/lib.sh` runs `setup/scripts/apply-all.sh` to test its follow-up line, and `setup` names `setup-precommit` in that line; `setup-precommit/scripts/readme/install.sh` runs `setup/scripts/lib/md-block.sh`. Two more exist under `obsolete/` (`codex-review-implementation` → `codex-review-plan`, `mission-plan` → `mission-run`). Renaming a referenced skill folder breaks its referrers — check for cross-skill dependents before renaming or moving a skill folder.
 - **README body language is English.** Skill descriptions in the README skills table mirror the SKILL.md frontmatter (so they may be Dutch when the frontmatter is Dutch).
 - See [CONTEXT.md](CONTEXT.md) for project vocabulary.

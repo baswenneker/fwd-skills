@@ -16,6 +16,7 @@ skills no longer exist after a plugin update.
 | skill | `changelog`, `rules-audit` | retired 2026-11-18: one use and no use since install |
 | skill | `caveman`, `jip-janneke` | retired 2026-11-18: the output style already sets tone and length |
 | skill | `next-steps` | retired 2026-11-18: the output style ends every finished turn with the same block |
+| skill | `idle-summary` | retired 2026-12-10 with `hooks/hooks.json`: its Stop hook ran after every turn, also where the feature was off |
 | agent | `mission-coder`, `mission-reviewer`, `mission-scribe`, `mission-user-tester` | only spawned by `mission-run` |
 | agent | `steps-reviewer`, `steps-doubt` | only spawned by `steps-run` |
 | script | `scripts/check-agent-norms.sh` | drift guard for the shared blocks in the files above |
