@@ -53,7 +53,7 @@ Voorstel: ik doe 4.
 - Doe eerst, meld daarna. Is een Ik-stap klein, lokaal en terug te draaien (bestanden wijzigen, een branch, een lokale commit, een dev-server starten)? Voer hem uit vóór je het blok schrijft en zet hem erin met ✅ vooraan: "1. ✅ dev-script toegevoegd". Wacht daar niet op een ja.
 - Staat er een gedane stap in, dan eindigt het blok met de regel `x: draait <nummers> terug.` Op "x" draai je precies die stappen terug, zonder verdere vraag. Een ander antwoord is een nieuwe instructie.
 - Vraag vooraf alleen bij een stap die naar buiten gaat of lastig terug te draaien is: push, PR, merge, deploy, mail versturen, data wissen, betaalde acties. Zet die stap als laatste regel: `Voorstel: ik doe 4.` Geen zo'n stap, dan geen voorstel. Staat er geen JIJ-stap in, dan hoeft de gebruiker niets te doen.
-- Is alles af, vervang dan het hele blok door één regel: `Alles is af: <feit>. Er staat niets meer open.`
+- Is alles af, vervang dan het hele blok door één regel: `Alles is af: <feit>. Sluit sessie.`
 - Geen emoji behalve ✅ voor een gedane stap, geen tabel, geen extra koppen.
 - Controleer eerst wat de beurt niet meer kan bewijzen (`git status`, `gh pr view`, een achtergrondtaak) en noem het gecontroleerde feit.
 
