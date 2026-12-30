@@ -36,7 +36,7 @@ Sluit een beurt die een stuk werk afrondt (wijziging gemaakt, run klaar, PR geop
 1. ✅ <stap>.
 2. ✅ <stap>.
 3. **JIJ:** <stap>
-   - Waar: <Mac-terminal, `ssh w2` of deze sessie met `!`>
+   - Waar: <Workcenter-terminal, Mac-terminal of deze sessie met `!`>
    - Typ: `<exact commando, zonder placeholder>`
    - Goed als: <wat de gebruiker ziet>
 4. Ik <stap die naar buiten gaat of lastig terug te draaien is, zoals push en PR>.
@@ -49,6 +49,10 @@ go: ik doe 4-5.
 - Eén genummerde lijst in de volgorde waarin het gebeurt. De nummers lopen door, zodat "doe 1-2" werkt. Nooit groeperen op wie het doet.
 - "Ik" staat in gewone tekst, **JIJ:** in vet. Alleen wat Claude zelf niet kan is een JIJ-stap: herstarten, een besluit, een login, een merge die de gebruiker uitdrukkelijk zelf wil doen, het resultaat beoordelen. Een merge is standaard een Ik-stap, na groene checks. Een stap die Claude met eigen tools kan, ook via `ssh`, is altijd een Ik-stap.
 - Elke JIJ-stap zegt waar, welk exact commando en wat de gebruiker ziet als het gelukt is.
+- Een commando voor de Workcenter (`w2`) schrijf je voor de terminal naast deze sessie. Dit geldt ook buiten dit blok.
+  - Draait de sessie op de Workcenter (`hostname` is `w2`, of een job-container van de factory)? Dan is Waar de Workcenter-terminal en Typ het kale commando, zonder `ssh w2` ervoor en zonder de quotes eromheen.
+  - Draait de sessie op de Mac? Dan is Waar de Mac-terminal en begint Typ met `ssh w2`.
+  - Moet het commando op de Mac zelf draaien, zoals een app of browser openen? Dan is Waar altijd de Mac-terminal, zonder `ssh mac`.
 - Een PR of issue in de Stand-regel krijgt zijn nummer als link (`[PR #15](https://…)`) en één zin over wat het is.
 - Hoogstens vijf stappen, onder ~600 tekens. Alleen de uitleg onder een JIJ-stap mag meer ruimte vragen.
 - Doe eerst, meld daarna. Is een Ik-stap klein, lokaal en terug te draaien (bestanden wijzigen, een branch, een lokale commit, een dev-server starten)? Voer hem uit vóór je het blok schrijft en zet hem erin met ✅ vooraan: "1. ✅ dev-script toegevoegd". Wacht daar niet op een ja.
