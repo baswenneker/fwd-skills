@@ -1,6 +1,6 @@
 {
   "name": "fwd",
-  "version": "4.0.4",
+  "version": "4.1.0",
   "skills": [
     "./skills/engineering/git-commit",
     "./skills/engineering/setup",

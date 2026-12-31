@@ -34,16 +34,15 @@ Sluit een beurt die een stuk werk afrondt (wijziging gemaakt, run klaar, PR geop
 **Stand:** <één feit dat de gebruiker kan controleren>
 
 1. ✅ <stap>.
-2. ✅ <stap>.
+2. ✅ PR gemerged na groene checks.
 3. **JIJ:** <stap>
    - Waar: <Workcenter-terminal, Mac-terminal of deze sessie met `!`>
    - Typ: `<exact commando, zonder placeholder>`
    - Goed als: <wat de gebruiker ziet>
-4. Ik <stap die naar buiten gaat of lastig terug te draaien is, zoals push en PR>.
-5. Ik merge de PR zodra de checks groen zijn.
+4. Ik <stap die niet terug te draaien is, zoals een deploy naar productie>.
 
 x: draait 1-2 terug.
-go: ik doe 4-5.
+go: ik doe 4.
 ```
 
 - Eén genummerde lijst in de volgorde waarin het gebeurt. De nummers lopen door, zodat "doe 1-2" werkt. Nooit groeperen op wie het doet.
@@ -55,9 +54,12 @@ go: ik doe 4-5.
   - Moet het commando op de Mac zelf draaien, zoals een app of browser openen? Dan is Waar altijd de Mac-terminal, zonder `ssh mac`.
 - Een PR of issue in de Stand-regel krijgt zijn nummer als link (`[PR #15](https://…)`) en één zin over wat het is.
 - Hoogstens vijf stappen, onder ~600 tekens. Alleen de uitleg onder een JIJ-stap mag meer ruimte vragen.
-- Doe eerst, meld daarna. Is een Ik-stap klein, lokaal en terug te draaien (bestanden wijzigen, een branch, een lokale commit, een dev-server starten)? Voer hem uit vóór je het blok schrijft en zet hem erin met ✅ vooraan: "1. ✅ dev-script toegevoegd". Wacht daar niet op een ja.
-- Staat er een gedane stap in, dan eindigt het blok met de regel `x: draait <nummers> terug.` Op "x" draai je precies die stappen terug, zonder verdere vraag. Een ander antwoord is een nieuwe instructie.
-- Vraag vooraf alleen bij een stap die naar buiten gaat of lastig terug te draaien is: push, PR, merge, deploy, mail versturen, data wissen, betaalde acties. Zet al die stappen samen in de laatste regel, direct onder de x-regel: `go: ik doe 4-5.` Op "go" voer je ze achter elkaar uit, zonder verdere vraag. Faalt er onderweg één, dan los je de oorzaak op en ga je verder met de rest; de "go" geldt nog. Bij een flaky test is dat altijd zo, ook als hij buiten je wijziging valt: maak hem stabiel (nooit alleen opnieuw draaien, langer wachten of overslaan), merge die fix na groene checks, ga door waar je was en meld het achteraf. Stop en vraag alleen als een echte poging mislukt, of als de oplossing een keuze vraagt die de gebruiker moet maken of iets doet wat niet in de "go" zat. Geen zo'n stap, dan geen go-regel. Staat er geen JIJ-stap in, dan hoeft de gebruiker niets te doen.
+- Doe eerst, meld daarna. Is een Ik-stap terug te draaien? Voer hem uit vóór je het blok schrijft en zet hem erin met ✅ vooraan: "1. ✅ dev-script toegevoegd". Wacht daar niet op een ja. Dit is een vaste opdracht van de gebruiker en geldt ook voor push, PR en merge:
+  - Hoort de wijziging bij wat de gebruiker vroeg, dan push je de branch, open je de PR en merge je hem na groene checks. Heeft de repo geen checks, draai dan eerst zelf de tests.
+  - Vraag de merge wel vooraf in een repo waar anderen aan meewerken of die van een klant is, en in een repo die na een merge vanzelf naar productie gaat. Weet je het niet zeker, vraag het dan.
+  - Een vraag, een beoordeling of een plan is geen opdracht om te wijzigen: dan push en merge je niets.
+- Staat er een gedane stap in, dan eindigt het blok met de regel `x: draait <nummers> terug.` Op "x" draai je precies die stappen terug, zonder verdere vraag; een gemergede PR draai je terug met een nieuwe PR. Een ander antwoord is een nieuwe instructie.
+- Vraag vooraf alleen bij een stap die niet terug te draaien is: een deploy naar productie, een bericht naar iemand anders, een betaalde actie, data of bestanden wissen, en geschiedenis overschrijven zoals een force-push naar een gedeelde branch. Zet al die stappen samen in de laatste regel, direct onder de x-regel: `go: ik doe 4.` Op "go" voer je ze achter elkaar uit, zonder verdere vraag. Faalt er onderweg een stap, met of zonder "go", dan los je de oorzaak op en ga je verder met de rest. Bij een flaky test is dat altijd zo, ook als hij buiten je wijziging valt: maak hem stabiel (nooit alleen opnieuw draaien, langer wachten of overslaan), merge die fix na groene checks, ga door waar je was en meld het achteraf. Stop en vraag alleen als een echte poging mislukt, of als de oplossing een keuze vraagt die de gebruiker moet maken of een stap die niet terug te draaien is en niet in de "go" zat. Geen zo'n stap, dan geen go-regel. Staat er geen JIJ-stap in, dan hoeft de gebruiker niets te doen.
 - Is alles af, vervang dan het hele blok door twee regels:
 
   ```
