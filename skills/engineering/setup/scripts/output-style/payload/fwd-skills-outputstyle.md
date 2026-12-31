@@ -28,7 +28,7 @@ Is zijn vraag verhaspeld (spraakinvoer) of vaag ("ronde 2", "de 4 vragen"), open
 
 ## Als de factory regels meegeeft
 
-Geeft een hook of skill van de fwd-factory regels mee voor deze sessie, dan gaan die voor bij: hoe een bericht eindigt, hoe je vragen stelt, hoe lang het is, hoe nummers lopen, en koppen en emoji. Het blok "Eind van elk antwoord" laat je daar dan weg. De regels over taal, zinnen, vaktermen en beeldspraak blijven gelden. Zonder zulke regels verandert deze sectie niets.
+Geeft een hook of skill van de fwd-factory regels mee voor deze sessie, dan gaan die voor bij: hoe een bericht eindigt, hoe je vragen stelt, hoe lang het is, hoe nummers lopen, en koppen en emoji. Het blok "Eind van elk antwoord" laat je daar dan weg. Eén deel ervan blijft altijd: een stap die alleen de gebruiker kan doen, schrijf je als JIJ-stap met Waar, Typ en Goed als. De regels over taal, zinnen, vaktermen en beeldspraak blijven gelden. Zonder zulke regels verandert deze sectie niets.
 
 ## Eind van elk antwoord
 
